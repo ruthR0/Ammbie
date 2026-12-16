@@ -3,682 +3,292 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AMMBIE // TECHNOPHILE LEK — Multimodal Fake Website Awareness Checker</title>
+  <title>AMBIE — Fake Website &amp; Clone Awareness Checker</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-  <!-- Client-side OCR (Tesseract.js), QR Decoder (jsQR), and Demo QR Generator -->
-  <script defer src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 </head>
 <body>
-  <!-- Futuristic Background Layers -->
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="bg-glow bg-glow-cyan" aria-hidden="true"></div>
-  <div class="bg-glow bg-glow-violet" aria-hidden="true"></div>
-  <div class="scanlines" aria-hidden="true"></div>
-
-  <!-- Top HUD Navigation -->
-  <header class="hud-header">
-    <div class="hud-brand">
-      <div class="shield-emblem" aria-hidden="true">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 36 36" fill="none">
-          <path d="M18 3L5 8.5V17.2C5 25.1 10.5 31.8 18 33.8C25.5 31.8 31 25.1 31 17.2V8.5L18 3Z" stroke="currentColor" stroke-width="1.8" />
-          <path d="M18 8.5L10 11.9V17.3C10 22.3 13.4 26.6 18 28C22.6 26.6 26 22.3 26 17.3V11.9L18 8.5Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.2" />
-          <circle cx="18" cy="18" r="3" fill="currentColor" />
+          <path d="M18 3L5 8.5V17.2C5 25.1 10.5 31.8 18 33.8C25.5 31.8 31 25.1 31 17.2V8.5L18 3Z" stroke="currentColor" stroke-width="2" />
+          <path d="M12 18.5L16.2 22.5L24.5 13.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       </div>
       <div>
-        <div class="brand-title">AMMBIE <span class="brand-slash">//</span> TECHNOPHILE LEK</div>
-        <div class="brand-sub">4-VECTOR FAKE WEBSITE &amp; SCAM AWARENESS ENGINE</div>
+        <div class="brand-name">AMBIE</div>
+        <div class="brand-sub">Fake Website &amp; Clone Awareness Checker</div>
       </div>
     </div>
 
-    <nav class="hud-nav" aria-label="Primary modules">
-      <button type="button" class="nav-pill active" data-tab="scanner">
-        <span class="nav-dot"></span>
-        Threat Scanner
-      </button>
-      <button type="button" class="nav-pill" data-tab="anatomy">
-        Phishing Anatomy Lab
-      </button>
-      <button type="button" class="nav-pill" data-tab="quiz">
-        Spot-The-Fake Sim
-        <span class="nav-badge" id="quizNavBadge">0/6</span>
-      </button>
-      <button type="button" class="nav-pill" data-tab="guide">
-        Field Guide
-      </button>
+    <nav class="mode-switch" aria-label="Modes">
+      <button type="button" class="mode-btn active" data-mode="scanner">Mode A · Live Scanner</button>
+      <button type="button" class="mode-btn" data-mode="trainer">Mode B · Spot the Fake</button>
     </nav>
 
-    <div class="hud-telemetry">
-      <div class="telemetry-chip">
-        <span class="pulse-led"></span>
-        <span>4 INPUT VECTORS READY</span>
-      </div>
-      <div class="telemetry-stat">
-        <span class="stat-k">SCANS</span>
-        <span class="stat-v" id="totalScansCount">0</span>
-      </div>
+    <div class="top-chips">
+      <span class="top-chip">6-Pillar Forensics</span>
+      <span class="top-chip">English + हिंदी</span>
     </div>
   </header>
 
   <main class="shell">
-    <!-- =========================================================
-         TAB 1: MULTIMODAL 4-VECTOR THREAT SCANNER
-         ========================================================= -->
-    <section class="tab-panel active" id="tab-scanner" aria-labelledby="scannerHeading">
-      <div class="hero-card glass-panel">
-        <div class="hero-top">
-          <div class="eyebrow">
-            <span class="eyebrow-tag">MULTIMODAL ZERO-TRUST INSPECTOR</span>
-            <span class="eyebrow-sep">•</span>
-            <span>URL • WHATSAPP / SMS • SCREENSHOT OCR • QR QUISHING</span>
-          </div>
-          <h1 id="scannerHeading">Detect fake websites from links, messages, screenshots &amp; QR codes.</h1>
-          <p class="hero-lead">
-            Choose any input channel below. AEGIS extracts hidden URLs, decodes QR payloads before your camera opens them, reads scam screenshots via client-side OCR, and audits every target across 4 forensic pillars.
-          </p>
-        </div>
-
-        <!-- 4 Input Method Switcher -->
-        <div class="input-mode-tabs" role="tablist" aria-label="Input methods">
-          <button type="button" class="mode-tab active" data-mode="url" role="tab" aria-selected="true">
-            <span class="mode-num">01</span>
-            <span class="mode-meta">
-              <strong>Suspicious URL</strong>
-              <small>Direct link inspection</small>
-            </span>
-          </button>
-          <button type="button" class="mode-tab" data-mode="sms" role="tab" aria-selected="false">
-            <span class="mode-num">02</span>
-            <span class="mode-meta">
-              <strong>WhatsApp / SMS Text</strong>
-              <small>Extract links &amp; panic cues</small>
-            </span>
-          </button>
-          <button type="button" class="mode-tab" data-mode="ocr" role="tab" aria-selected="false">
-            <span class="mode-num">03</span>
-            <span class="mode-meta">
-              <strong>Screenshot / Photo</strong>
-              <small>Client-side OCR scan</small>
-            </span>
-          </button>
-          <button type="button" class="mode-tab" data-mode="qr" role="tab" aria-selected="false">
-            <span class="mode-num">04</span>
-            <span class="mode-meta">
-              <strong>QR Code ("Quishing")</strong>
-              <small>Decode before opening</small>
-            </span>
-          </button>
-        </div>
-
-        <!-- MODE 1: DIRECT URL INPUT -->
-        <div class="mode-panel active" id="mode-url">
-          <form id="scanForm" class="scanner-form" autocomplete="off">
-            <div class="input-hud">
-              <span class="input-prefix" id="protocolPreview">URL://</span>
-              <input
-                type="text"
-                id="urlInput"
-                class="url-input"
-                placeholder="Paste any link (e.g. https://sbi-kyc.xyz or http://login.paypal.com.verify.xyz)"
-                aria-label="Website URL to analyze"
-                spellcheck="false"
-              />
-              <button type="button" id="clearUrlBtn" class="icon-btn" title="Clear input" aria-label="Clear input">
-                ✕
-              </button>
-              <button type="submit" id="scanSubmitBtn" class="scan-btn">
-                <span class="scan-btn-text">INITIATE 4-PILLAR SCAN</span>
-              </button>
-            </div>
-          </form>
-
-          <div class="preset-row">
-            <span class="preset-label">TEST VECTORS:</span>
-            <button type="button" class="preset-chip safe" data-url="https://github.com/login">
-              <span class="chip-dot"></span>github.com/login
-            </button>
-            <button type="button" class="preset-chip danger" data-url="http://login.paypal.com.verify-account-now.xyz/signin?session=urgent&redirect=http://evil.ru">
-              <span class="chip-dot"></span>Subdomain + Redirect Trap
-            </button>
-            <button type="button" class="preset-chip danger" data-url="https://sbi-kyc-update.xyz/netbanking">
-              <span class="chip-dot"></span>sbi-kyc-update.xyz
-            </button>
-            <button type="button" class="preset-chip danger" data-url="https://micros0ft-support.com/security-alert/reset">
-              <span class="chip-dot"></span>Typosquat (0/o)
-            </button>
-            <button type="button" class="preset-chip warn" data-url="https://accounts.google.com@198.51.100.42:8443/oauth">
-              <span class="chip-dot"></span>@ Credential Mask
-            </button>
-            <button type="button" class="preset-chip danger" data-url="https://xn--pple-43d.com/icloud-locked">
-              <span class="chip-dot"></span>Punycode Spoof
-            </button>
-          </div>
-        </div>
-
-        <!-- MODE 2: WHATSAPP / SMS MESSAGE INSPECTOR -->
-        <div class="mode-panel" id="mode-sms">
-          <div class="sms-grid">
-            <div class="sms-input-col">
-              <textarea
-                id="smsInput"
-                class="sms-textarea"
-                rows="4"
-                placeholder="Paste a forwarded WhatsApp or SMS message here (e.g. 'Dear customer, your electricity power will be disconnected tonight at 9:30 PM. Update your bill immediately at bit.ly/3xPowerPay or sbi-kyc.xyz')"
-              ></textarea>
-              <div class="sms-actions-bar">
-                <div class="preset-row">
-                  <span class="preset-label">SAMPLE SCAMS:</span>
-                  <button type="button" class="preset-chip danger sms-preset" data-sms="URGENT: Dear Consumer, your electricity power will be disconnected tonight at 9:30 PM because your previous month bill was not updated. Immediately call or update online at https://bit.ly/3xPowerBillVerify">
-                    <span class="chip-dot"></span>Electricity Cut SMS
-                  </button>
-                  <button type="button" class="preset-chip danger sms-preset" data-sms="Dear Customer, your SBI YONO account has been temporarily blocked due to pending PAN KYC. Click http://sbi-kyc-verify.xyz/yono within 2 hours to avoid permanent freeze.">
-                    <span class="chip-dot"></span>Bank KYC Freeze
-                  </button>
-                  <button type="button" class="preset-chip warn sms-preset" data-sms="IndiaPost: Your package #IN9920 is waiting at warehouse due to incomplete address. Pay Rs.12 redelivery fee: https://indiapost.parcel-track-fee.top/confirm">
-                    <span class="chip-dot"></span>Parcel Fee Scam
-                  </button>
-                </div>
-                <button type="button" id="analyzeSmsBtn" class="scan-btn">
-                  <span class="scan-btn-text">EXTRACT &amp; SCAN MESSAGE</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="sms-analysis-box" id="smsAnalysisBox">
-              <div class="box-mini-head">
-                <span>MESSAGE FORENSIC EXTRACTION</span>
-                <span class="mini-pill" id="smsPanicBadge">READY</span>
-              </div>
-              <div class="sms-highlighted-text" id="smsHighlightedText">
-                Paste a suspicious WhatsApp or SMS paragraph to highlight panic/urgency words and pull out hidden links automatically.
-              </div>
-              <div class="extracted-links-wrap" id="extractedLinksWrap"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- MODE 3: SCREENSHOT / PHOTO OCR -->
-        <div class="mode-panel" id="mode-ocr">
-          <div class="media-grid">
-            <div class="dropzone" id="ocrDropzone" tabindex="0">
-              <input type="file" id="ocrFileInput" accept="image/*" hidden />
-              <div class="dropzone-icon">⌘</div>
-              <div class="dropzone-title">Drop Screenshot / Photo Here, Paste (Ctrl+V), or Browse</div>
-              <p class="dropzone-sub">Reads fake bank notices, SMS screenshots, and popup alerts using client-side Tesseract.js OCR.</p>
-              <div class="dropzone-btns">
-                <button type="button" class="btn-outline" id="ocrBrowseBtn">SELECT IMAGE FILE</button>
-                <button type="button" class="btn-outline accent" id="ocrDemoBtn">GENERATE SAMPLE SCAM SCREENSHOT</button>
-              </div>
-            </div>
-
-            <div class="media-preview-box">
-              <div class="box-mini-head">
-                <span>OCR PIPELINE &amp; EXTRACTED PAYLOAD</span>
-                <span class="mini-pill" id="ocrStatusPill">IDLE</span>
-              </div>
-              <div class="ocr-progress-bar" id="ocrProgressBar" hidden>
-                <div class="ocr-progress-fill" id="ocrProgressFill" style="width: 0%;"></div>
-              </div>
-              <div class="preview-split">
-                <div class="thumb-frame" id="ocrThumbFrame">
-                  <span class="thumb-empty">No screenshot loaded</span>
-                </div>
-                <div class="extracted-panel">
-                  <div class="extracted-text-log" id="ocrTextLog">Extracted image text and detected URLs will appear here...</div>
-                  <div class="extracted-links-wrap" id="ocrLinksWrap"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- MODE 4: QR CODE QUISHING CHECK -->
-        <div class="mode-panel" id="mode-qr">
-          <div class="media-grid">
-            <div class="dropzone" id="qrDropzone" tabindex="0">
-              <input type="file" id="qrFileInput" accept="image/*" hidden />
-              <div class="dropzone-icon">⊞</div>
-              <div class="dropzone-title">Upload QR Sticker Photo, Paste, or Scan With Camera</div>
-              <p class="dropzone-sub">Safely decodes hidden QR destinations (parking, toll, restaurant, or payment QR stickers) before opening.</p>
-              <div class="dropzone-btns">
-                <button type="button" class="btn-outline" id="qrBrowseBtn">UPLOAD QR IMAGE</button>
-                <button type="button" class="btn-outline" id="qrCameraBtn">START CAMERA SCAN</button>
-                <button type="button" class="btn-outline accent" id="qrDemoBtn">GENERATE QUISHING QR</button>
-              </div>
-            </div>
-
-            <div class="media-preview-box">
-              <div class="box-mini-head">
-                <span>QUISHING DECODER TELEMETRY</span>
-                <span class="mini-pill" id="qrStatusPill">WAITING</span>
-              </div>
-              <div class="preview-split">
-                <div class="thumb-frame" id="qrThumbFrame">
-                  <video id="qrVideo" autoplay playsinline muted hidden></video>
-                  <span class="thumb-empty" id="qrEmptyLabel">No QR image or camera feed active</span>
-                </div>
-                <div class="extracted-panel">
-                  <div class="qr-payload-label">DECODED HIDDEN PAYLOAD</div>
-                  <div class="qr-payload-box" id="qrPayloadBox">—</div>
-                  <div class="qr-type-note" id="qrTypeNote">
-                    Upload a QR code or click "Generate Quishing QR" to inspect what's hidden inside without triggering a redirect.
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Animated Scan Overlay Bar -->
-        <div class="scan-progress" id="scanProgress" hidden>
-          <div class="scan-beam"></div>
-          <div class="scan-steps-text" id="scanStepLabel">Initializing forensic parser...</div>
-        </div>
+    <!-- ================= MODE A: LIVE SCANNER ================= -->
+    <section class="mode-panel active" id="mode-scanner">
+      <div class="hero">
+        <div class="eyebrow">01 — LIVE FAKE WEBSITE FORENSICS</div>
+        <h1>Check a link before you pay.</h1>
+        <p>Ambie checks one website across 6 pillars. It gives a simple 0–100 risk score, plain action steps, and the real website owner.</p>
       </div>
 
-      <!-- 4-PILLAR EXECUTIVE SUMMARY BAR -->
-      <section class="pillars-strip" aria-label="Four forensic pillars">
-        <div class="pillar-card glass-panel" id="pillar-lookalike">
-          <div class="pillar-top">
-            <span class="pillar-num">PILLAR 01</span>
-            <span class="pillar-badge" id="p1Badge">READY</span>
+      <!-- Scanner card -->
+      <section class="card scan-card">
+        <form id="scanForm" class="scan-form" autocomplete="off">
+          <span class="url-prefix" id="urlPrefix">URL://</span>
+          <input type="text" id="urlInput" class="url-input" spellcheck="false"
+            placeholder="Paste a link, e.g. fastag-ihmcl-kyc-update.xyz/verify" aria-label="Website link to check" />
+          <button type="button" id="clearUrlBtn" class="btn-ghost" aria-label="Clear link">✕</button>
+          <button type="submit" class="btn-primary">Scan link</button>
+        </form>
+
+        <div class="demo-row">
+          <span class="demo-label">4 ONE-CLICK DEMOS</span>
+          <div class="demo-btns">
+            <button type="button" class="demo-btn" data-url="https://fastag-ihmcl-kyc-update.xyz/verify">
+              <span class="demo-num">1</span>
+              <span><strong>Fake NHAI FASTag KYC</strong><small>fastag-ihmcl-kyc-update.xyz/verify</small></span>
+            </button>
+            <button type="button" class="demo-btn" data-url="https://scholarships-vtu-nic.top/apply-now">
+              <span class="demo-num">2</span>
+              <span><strong>Fake VTU / NSP Scholarship</strong><small>scholarships-vtu-nic.top/apply-now</small></span>
+            </button>
+            <button type="button" class="demo-btn" data-url="https://bbmp-tender-alert.online/apply">
+              <span class="demo-num">3</span>
+              <span><strong>Fake BBMP Tender / Job</strong><small>bbmp-tender-alert.online/apply</small></span>
+            </button>
+            <button type="button" class="demo-btn safe" data-url="https://scholarships.gov.in">
+              <span class="demo-num">4</span>
+              <span><strong>Official Govt Portal</strong><small>scholarships.gov.in</small></span>
+            </button>
           </div>
-          <h3>Lookalike Domain Check</h3>
-          <p id="p1Text">Typosquatting, leet-speak (`0`/`o`), Punycode (`xn--`), and brand impersonation.</p>
         </div>
 
-        <div class="pillar-card glass-panel" id="pillar-ssl">
-          <div class="pillar-top">
-            <span class="pillar-num">PILLAR 02</span>
-            <span class="pillar-badge" id="p2Badge">READY</span>
-          </div>
-          <h3>SSL &amp; Domain Age Cues</h3>
-          <p id="p2Text">HTTPS encryption status, ephemeral/high-abuse TLDs, and WHOIS verification cues.</p>
-        </div>
-
-        <div class="pillar-card glass-panel" id="pillar-traps">
-          <div class="pillar-top">
-            <span class="pillar-num">PILLAR 03</span>
-            <span class="pillar-badge" id="p3Badge">READY</span>
-          </div>
-          <h3>Hidden Form &amp; URL Traps</h3>
-          <p id="p3Text">`user@host` masks, raw IPs, shorteners, non-standard ports, and open-redirect params.</p>
-        </div>
-
-        <div class="pillar-card glass-panel" id="pillar-urgency">
-          <div class="pillar-top">
-            <span class="pillar-num">PILLAR 04</span>
-            <span class="pillar-badge" id="p4Badge">READY</span>
-          </div>
-          <h3>Text &amp; Page Urgency</h3>
-          <p id="p4Text">Panic phrasing ("cut tonight", "blocked", "KYC urgent") across URLs, SMS, and OCR text.</p>
+        <div class="scan-progress" id="scanProgress" hidden>
+          <div class="scan-progress-fill" id="scanProgressFill"></div>
+          <span id="scanStepLabel">Checking pillars...</span>
         </div>
       </section>
 
-      <!-- Diagnostic Results Grid -->
-      <div class="results-grid" id="resultsSection">
-        <!-- Left Column: Risk Gauge + Summary + Recommendations -->
+      <!-- Simple telemetry -->
+      <section class="telemetry" aria-label="Scan telemetry">
+        <div class="telemetry-head">
+          <span class="live-dot"></span>
+          <strong>Telemetry</strong>
+          <span class="muted">simple counts from your scans · saved in this browser only</span>
+        </div>
+        <div class="telemetry-grid">
+          <div class="tile"><span class="tile-k">Links scanned</span><span class="tile-v" id="tTotal">0</span></div>
+          <div class="tile danger"><span class="tile-k">Dangerous</span><span class="tile-v" id="tDanger">0</span></div>
+          <div class="tile warn"><span class="tile-k">Suspicious</span><span class="tile-v" id="tWarn">0</span></div>
+          <div class="tile safe"><span class="tile-k">Safe</span><span class="tile-v" id="tSafe">0</span></div>
+          <div class="tile"><span class="tile-k">Last score</span><span class="tile-v" id="tLast">—</span></div>
+        </div>
+      </section>
+
+      <!-- Results -->
+      <div class="results-grid">
         <div class="results-left">
-          <div class="glass-panel verdict-card" id="verdictCard">
-            <div class="card-header">
-              <span class="card-tag">THREAT TELEMETRY</span>
-              <span class="verdict-pill" id="verdictPill">AWAITING SCAN</span>
-            </div>
-
-            <div class="gauge-wrap">
-              <svg class="risk-gauge" viewBox="0 0 220 140" aria-hidden="true">
-                <defs>
-                  <linearGradient id="gaugeGradSafe" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#00f5d4" />
-                    <stop offset="100%" stop-color="#38bdf8" />
-                  </linearGradient>
-                  <linearGradient id="gaugeGradWarn" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#f59e0b" />
-                    <stop offset="100%" stop-color="#fb7185" />
-                  </linearGradient>
-                  <linearGradient id="gaugeGradDanger" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#fb7185" />
-                    <stop offset="100%" stop-color="#ef4444" />
-                  </linearGradient>
-                </defs>
-                <path class="gauge-track" d="M 24 120 A 86 86 0 0 1 196 120" />
-                <path class="gauge-arc" id="gaugeArc" d="M 24 120 A 86 86 0 0 1 196 120" />
-              </svg>
-              <div class="gauge-readout">
-                <div class="gauge-score" id="riskScoreValue">--</div>
-                <div class="gauge-label">RISK INDEX / 100</div>
-              </div>
-            </div>
-
-            <h2 class="verdict-title" id="verdictTitle">Ready to Analyze</h2>
-            <p class="verdict-desc" id="verdictDesc">
-              Choose any of the 4 input methods above to run our forensic URL, message, screenshot, or QR inspection.
-            </p>
-
-            <div class="true-host-box" id="trueHostBox">
-              <div class="true-host-label">TRUE DESTINATION HOST</div>
-              <div class="true-host-value" id="trueHostValue">—</div>
-            </div>
-
-            <div class="external-lookup-row" id="externalLookupRow">
-              <a id="whoisLookupLink" href="#" target="_blank" rel="noopener noreferrer" class="ext-link">WHOIS Age Check ↗</a>
-              <a id="crtLookupLink" href="#" target="_blank" rel="noopener noreferrer" class="ext-link">SSL Cert History ↗</a>
+        <!-- Verdict + gauge -->
+        <section class="card verdict-card" id="verdictCard">
+          <div class="card-head">
+            <span class="card-kicker">0–100 RISK GAUGE</span>
+            <span class="pill neutral" id="verdictPill">AWAITING SCAN</span>
+          </div>
+          <div class="gauge-wrap">
+            <svg class="gauge" viewBox="0 0 240 150" aria-hidden="true">
+              <path class="gauge-track" d="M 30 130 A 90 90 0 0 1 210 130" />
+              <path class="gauge-arc" id="gaugeArc" d="M 30 130 A 90 90 0 0 1 210 130" />
+            </svg>
+            <div class="gauge-readout">
+              <span class="gauge-score" id="riskScore">--</span>
+              <span class="gauge-label">RISK / 100</span>
             </div>
           </div>
-
-          <!-- Safety Recommendations -->
-          <div class="glass-panel advice-card">
-            <div class="card-header">
-              <span class="card-tag">ACTIONABLE PROTOCOL</span>
-              <span class="card-subtag">NEXT STEPS</span>
-            </div>
-            <ul class="advice-list" id="adviceList">
-              <li>Always verify the <strong>registrable domain</strong> right before the first single slash (<code>/</code>).</li>
-              <li>Never rely solely on the browser padlock icon—phishing sites also use free HTTPS certificates.</li>
-              <li>Inspect forwarded SMS/WhatsApp messages and QR stickers before tapping or opening your camera link.</li>
-            </ul>
+          <h2 class="verdict-title" id="verdictTitle">Ready to scan</h2>
+          <p class="verdict-desc" id="verdictDesc">Pick one of the 4 demos or paste any link above.</p>
+          <div class="true-host">
+            <span class="true-host-k">Real website owner (domain)</span>
+            <strong class="true-host-v" id="trueHost">—</strong>
           </div>
-
-          <!-- Recent Local Scans -->
-          <div class="glass-panel history-card">
-            <div class="card-header">
-              <span class="card-tag">LOCAL SCAN LOG</span>
-              <button type="button" class="text-action" id="clearHistoryBtn">CLEAR</button>
-            </div>
-            <div class="history-list" id="historyList">
-              <div class="history-empty">No scans recorded in this session yet.</div>
-            </div>
+          <div class="scale-row">
+            <span><i class="scale-dot safe"></i>Safe 0–23</span>
+            <span><i class="scale-dot warn"></i>Suspicious 24–54</span>
+            <span><i class="scale-dot danger"></i>Dangerous 55–100</span>
           </div>
+        </section>
+
+        <!-- Action card -->
+        <section class="card action-card" id="actionCard">
+          <div class="card-head">
+            <span class="card-kicker">ACTION CARD</span>
+            <span class="official-tag" id="officialTag" hidden></span>
+          </div>
+          <ul class="advice-list" id="adviceList">
+            <li>Scan a link to see plain action steps here.</li>
+          </ul>
+          <div class="helpline">
+            <div class="helpline-left">
+              <span class="helpline-k">Cyber Helpline</span>
+              <a class="helpline-num" href="tel:1930">1930</a>
+            </div>
+            <p class="helpline-note">Call 1930 if you shared money, OTP, or personal details.</p>
+          </div>
+        </section>
+
+        <!-- Recent scans -->
+        <section class="card history-card">
+          <div class="card-head">
+            <span class="card-kicker">RECENT SCANS</span>
+            <button type="button" class="link-btn" id="clearHistoryBtn">Clear</button>
+          </div>
+          <div class="history-list" id="historyList">
+            <div class="empty-note">No scans yet.</div>
+          </div>
+        </section>
         </div>
 
-        <!-- Right Column: URL Anatomy X-Ray + 8-Point Matrix -->
-        <div class="results-right">
-          <!-- Interactive URL Anatomy X-Ray -->
-          <div class="glass-panel anatomy-xray-card">
-            <div class="card-header">
-              <div>
-                <span class="card-tag">URL ANATOMY X-RAY</span>
-                <p class="card-caption">Click any segment to see what attackers can fake vs. what controls where your data goes.</p>
-              </div>
-              <span class="trust-anchor-legend">
-                <span class="legend-dot"></span> = True Owner
-              </span>
-            </div>
-
-            <div class="xray-ribbon" id="xrayRibbon">
-              <div class="xray-placeholder">Scan a URL, SMS, Screenshot, or QR code to visualize its structural anatomy</div>
-            </div>
-
-            <div class="xray-inspector" id="xrayInspector">
-              <div class="inspector-title">Segment Inspector</div>
-              <p class="inspector-body">
-                Select a highlighted segment above to understand its security role. Attackers frequently pack trusted brand names into <em>subdomains</em> or <em>paths</em> while hiding the real domain at the end.
-              </p>
-            </div>
-          </div>
-
-          <!-- 8-Point Forensic Check Matrix -->
-          <div class="glass-panel matrix-card">
-            <div class="card-header">
-              <div>
-                <span class="card-tag">8-POINT FORENSIC MATRIX</span>
-                <p class="card-caption">Live deterministic checks evaluated locally across structural, redirect, and urgency signals.</p>
-              </div>
-              <div class="matrix-summary" id="matrixSummary">0 FLAGS</div>
-            </div>
-
-            <div class="checks-grid" id="checksGrid">
-              <!-- Populated dynamically -->
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         TAB 2: PHISHING ANATOMY LAB
-         ========================================================= -->
-    <section class="tab-panel" id="tab-anatomy" aria-labelledby="anatomyHeading">
-      <div class="glass-panel lab-intro">
-        <div class="lab-intro-text">
-          <div class="eyebrow">
-            <span class="eyebrow-tag">INTERACTIVE VISUAL FORENSICS</span>
-          </div>
-          <h2 id="anatomyHeading">Phishing Page X-Ray Lab</h2>
-          <p>
-            Fake websites mimic legitimate brands pixel-for-pixel. Toggle <strong>Forensic X-Ray</strong> or click any numbered beacon on the simulated browser window to expose the hidden traps.
-          </p>
-        </div>
-        <div class="lab-controls">
-          <button type="button" class="toggle-xray-btn active" id="toggleLabXrayBtn">
-            <span class="xray-pulse"></span>
-            FORENSIC X-RAY: ON
-          </button>
-          <div class="lab-progress">
-            Inspected: <strong id="labFoundCount">1</strong> / 6 Red Flags
-          </div>
-        </div>
-      </div>
-
-      <div class="lab-workspace">
-        <div class="mock-browser glass-panel xray-active" id="mockBrowser">
-          <div class="mock-chrome">
-            <div class="mock-dots"><span></span><span></span><span></span></div>
-            <div class="mock-addressbar">
-              <span class="mock-lock">🔒</span>
-              <span class="mock-url">
-                https://secure.novapay.com.<strong class="spoof-domain">account-verification-portal.xyz</strong>/auth?id=9941
-              </span>
-              <button type="button" class="hotspot-pin active" data-flag="1">1</button>
-            </div>
-          </div>
-
-          <div class="mock-viewport">
-            <div class="mock-card">
-              <div class="mock-brand-row">
-                <div class="mock-logo">NovaPay</div>
-                <span class="mock-seal">
-                  ✓ 256-Bit Verified Secure
-                  <button type="button" class="hotspot-pin" data-flag="4">4</button>
-                </span>
-              </div>
-
-              <div class="mock-urgency-banner">
-                ⚠ URGENT: Your account will be permanently suspended in <strong id="mockCountdown">04:58</strong> due to unusual activity!
-                <button type="button" class="hotspot-pin" data-flag="2">2</button>
-              </div>
-
-              <h3 class="mock-heading">
-                Kindly Re-Confirm Your Wallet &amp; Card PIN
-                <button type="button" class="hotspot-pin" data-flag="3">3</button>
-              </h3>
-
-              <div class="mock-form">
-                <label>Email or Account ID</label>
-                <input type="text" value="alex.mercer@example.com" readonly />
-
-                <label>Password &amp; 4-Digit ATM PIN</label>
-                <input type="password" value="••••••••" readonly />
-
-                <div class="mock-btn-wrap">
-                  <button type="button" class="mock-submit">Verify Identity Immediately</button>
-                  <button type="button" class="hotspot-pin" data-flag="5">5</button>
-                </div>
-              </div>
-
-              <div class="mock-footer">
-                <span>© 2026 NovaPay Global Inc.</span>
-                <a href="#help" onclick="return false;">Help Center</a>
-                <button type="button" class="hotspot-pin" data-flag="6">6</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <aside class="glass-panel lab-inspector">
-          <div class="card-header">
-            <span class="card-tag">SIGNAL DIAGNOSTIC</span>
-            <span class="flag-badge" id="labFlagBadge">RED FLAG #1</span>
-          </div>
-          <h3 class="lab-flag-title" id="labFlagTitle">Subdomain Spoofing &amp; Lookalike TLD</h3>
-          <p class="lab-flag-desc" id="labFlagDesc">
-            Even though <code>secure.novapay.com</code> appears at the start of the URL, the actual registered domain is <strong>account-verification-portal.xyz</strong>—the part immediately before the first single slash (<code>/</code>).
-          </p>
-          <div class="lab-countermeasure">
-            <div class="cm-label">HOW TO SPOT IT</div>
-            <p id="labFlagTip">Read domains from right to left starting at the first single <code>/</code>. Everything to the left of the main domain is controlled by the attacker.</p>
-          </div>
-
-          <div class="lab-flag-list" id="labFlagList"></div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         TAB 3: SPOT-THE-FAKE SIMULATOR
-         ========================================================= -->
-    <section class="tab-panel" id="tab-quiz" aria-labelledby="quizHeading">
-      <div class="quiz-layout">
-        <div class="glass-panel quiz-main">
-          <div class="quiz-topbar">
+        <!-- 6-pillar weightage -->
+        <section class="card pillars-card">
+          <div class="card-head">
             <div>
-              <span class="card-tag">CYBER AWARENESS CHALLENGE</span>
-              <h2 id="quizHeading">Spot the Fake Website</h2>
+              <span class="card-kicker">6-PILLAR WEIGHTAGE</span>
+              <p class="card-note">Each pillar gives a fixed part of the 0–100 score.</p>
             </div>
-            <div class="quiz-stats">
-              <div class="q-stat">
-                <span>ROUND</span>
-                <strong id="quizRoundText">1 / 6</strong>
+            <span class="pill neutral" id="weightsSummary">30 + 22 + 14 + 15 + 9 + 10</span>
+          </div>
+
+          <div class="weights-bar" aria-label="Weight of each pillar">
+            <div class="weight-seg" data-p="p1" style="flex: 30"><span>P1 · 30%</span><i></i></div>
+            <div class="weight-seg" data-p="p2" style="flex: 22"><span>P2 · 22%</span><i></i></div>
+            <div class="weight-seg" data-p="p3" style="flex: 14"><span>P3 · 14%</span><i></i></div>
+            <div class="weight-seg" data-p="p4" style="flex: 15"><span>P4 · 15%</span><i></i></div>
+            <div class="weight-seg" data-p="p5" style="flex: 9"><span>P5 · 9%</span><i></i></div>
+            <div class="weight-seg" data-p="p6" style="flex: 10"><span>P6 · 10%</span><i></i></div>
+          </div>
+
+          <div class="pillar-list" id="pillarList">
+            <div class="pillar-row">
+              <div class="pillar-head">
+                <div class="pillar-name"><span class="pillar-id">P1</span><div><strong>Does your name look like someone famous?</strong><small>30% of score</small></div></div>
+                <div class="pillar-pts"><strong>—</strong><span>/ 30</span></div>
               </div>
-              <div class="q-stat">
-                <span>SCORE</span>
-                <strong id="quizScoreText">0</strong>
+              <div class="pillar-bar"><span style="width: 0%"></span></div>
+              <p class="pillar-text">Fake sites copy real names with tiny changes. Ambie checks how similar the link is to real govt and bank links. Very similar but not identical means suspicious. Weird endings like .xyz or .top are red flags, because real govt sites use .gov.in.</p>
+            </div>
+            <div class="pillar-row">
+              <div class="pillar-head">
+                <div class="pillar-name"><span class="pillar-id">P2</span><div><strong>Show me your ID card.</strong><small>22% of score</small></div></div>
+                <div class="pillar-pts"><strong>—</strong><span>/ 22</span></div>
               </div>
-              <div class="q-stat">
-                <span>STREAK</span>
-                <strong id="quizStreakText">0🔥</strong>
+              <div class="pillar-bar"><span style="width: 0%"></span></div>
+              <p class="pillar-text">Real sites have a valid digital ID (an SSL certificate). Fake sites often have none, or a brand-new one. Ambie checks HTTPS and the domain ending.</p>
+            </div>
+            <div class="pillar-row">
+              <div class="pillar-head">
+                <div class="pillar-name"><span class="pillar-id">P3</span><div><strong>What are you asking me to fill in?</strong><small>14% of score</small></div></div>
+                <div class="pillar-pts"><strong>—</strong><span>/ 14</span></div>
               </div>
+              <div class="pillar-bar"><span style="width: 0%"></span></div>
+              <p class="pillar-text">A real portal never asks for your OTP, PIN or CVV on a random form. Ambie looks in the link for those traps: OTP, UPI, KYC, login, fee and redirects.</p>
+            </div>
+            <div class="pillar-row">
+              <div class="pillar-head">
+                <div class="pillar-name"><span class="pillar-id">P4</span><div><strong>Why are you rushing me?</strong><small>15% of score</small></div></div>
+                <div class="pillar-pts"><strong>—</strong><span>/ 15</span></div>
+              </div>
+              <div class="pillar-bar"><span style="width: 0%"></span></div>
+              <p class="pillar-text">Scammers say “Pay in 24 hours or be blocked!” or “Pay ₹10 now!” Ambie spots the panic words, fee words and fake seals in the link.</p>
+            </div>
+            <div class="pillar-row">
+              <div class="pillar-head">
+                <div class="pillar-name"><span class="pillar-id">P5</span><div><strong>Are you stuffing search words?</strong><small>9% of score</small></div></div>
+                <div class="pillar-pts"><strong>—</strong><span>/ 9</span></div>
+              </div>
+              <div class="pillar-bar"><span style="width: 0%"></span></div>
+              <p class="pillar-text">SEO poisoning: scammers fill a fake site with popular search words like “VTU scholarship 2026 apply online” so it ranks at the top of Google. Ambie checks the link for stuffed keywords and long keyword lists in the query.</p>
+            </div>
+            <div class="pillar-row">
+              <div class="pillar-head">
+                <div class="pillar-name"><span class="pillar-id">P6</span><div><strong>Are you showing two faces?</strong><small>10% of score</small></div></div>
+                <div class="pillar-pts"><strong>—</strong><span>/ 10</span></div>
+              </div>
+              <div class="pillar-bar"><span style="width: 0%"></span></div>
+              <p class="pillar-text">Search engine hijacking: the site looks harmless to Google bots, but sends people who click from Google Search to a fake payment or login page. Ambie checks the link for hidden redirects, search-source tags, short links, and free blog hosts.</p>
             </div>
           </div>
-
-          <div class="quiz-progress-track">
-            <div class="quiz-progress-fill" id="quizProgressFill" style="width: 16.6%;"></div>
-          </div>
-
-          <div id="quizQuestionStage">
-            <div class="quiz-scenario" id="quizScenario"></div>
-            <div class="quiz-url-box" id="quizUrlBox"></div>
-
-            <div class="quiz-actions" id="quizActions">
-              <button type="button" class="quiz-choice safe-choice" data-answer="legit">
-                <span class="choice-icon">✓</span>
-                <span>
-                  <strong>LEGITIMATE</strong>
-                  <small>Looks safe to visit</small>
-                </span>
-              </button>
-              <button type="button" class="quiz-choice danger-choice" data-answer="fake">
-                <span class="choice-icon">⚠</span>
-                <span>
-                  <strong>FAKE / SUSPICIOUS</strong>
-                  <small>Contains phishing signals</small>
-                </span>
-              </button>
-            </div>
-
-            <div class="quiz-feedback" id="quizFeedback" hidden>
-              <div class="feedback-badge" id="feedbackBadge">CORRECT</div>
-              <p class="feedback-text" id="feedbackText"></p>
-              <button type="button" class="scan-btn next-q-btn" id="nextQuestionBtn">
-                <span class="scan-btn-text">NEXT SCENARIO →</span>
-              </button>
-            </div>
-          </div>
-
-          <div id="quizSummaryStage" class="quiz-summary" hidden>
-            <div class="rank-badge" id="quizRankBadge">CYBER SENTINEL</div>
-            <h3 id="quizFinalTitle">Simulation Complete</h3>
-            <p id="quizFinalDesc"></p>
-            <button type="button" class="scan-btn" id="restartQuizBtn">
-              <span class="scan-btn-text">RUN SIMULATION AGAIN</span>
-            </button>
-          </div>
-        </div>
+        </section>
       </div>
     </section>
 
-    <!-- =========================================================
-         TAB 4: VERIFICATION FIELD GUIDE
-         ========================================================= -->
-    <section class="tab-panel" id="tab-guide" aria-labelledby="guideHeading">
-      <div class="glass-panel guide-header">
-        <span class="card-tag">DIGITAL HYGIENE PLAYBOOK</span>
-        <h2 id="guideHeading">How to Identify Fake Websites in 10 Seconds</h2>
-        <p>Core defensive habits anyone can apply across links, forwarded messages, screenshots, and QR stickers.</p>
+    <!-- ================= MODE B: SPOT THE FAKE ================= -->
+    <section class="mode-panel" id="mode-trainer">
+      <div class="hero">
+        <div class="eyebrow">02 — SPOT THE FAKE · INTERACTIVE TRAINER</div>
+        <h1>Find 5 red flags before you pay.</h1>
+        <p>Click each numbered pin on the fake page. Ambie explains the trick in simple words.</p>
       </div>
 
-      <div class="guide-grid">
-        <article class="glass-panel guide-card">
-          <div class="guide-num">01</div>
-          <h3>The Padlock (HTTPS) Myth</h3>
-          <p>
-            Over 85% of modern phishing sites use <strong>HTTPS</strong> with free automated certificates. A padlock only means traffic is encrypted—it does <em>not</em> verify the site is authentic.
-          </p>
-        </article>
+      <div class="trainer-tabs" role="tablist" aria-label="Scenarios">
+        <button type="button" class="scenario-btn active" data-scenario="fastag">Scenario 1 · NHAI FASTag KYC</button>
+        <button type="button" class="scenario-btn" data-scenario="vtu">Scenario 2 · VTU / NSP Scholarship</button>
+      </div>
 
-        <article class="glass-panel guide-card">
-          <div class="guide-num">02</div>
-          <h3>Read Right-to-Left to the First Slash</h3>
-          <p>
-            In <code>https://amazon.com.order-update.ru/login</code>, the real owner is <code>order-update.ru</code>. Always locate the first single <code>/</code> and read the labels immediately to its left.
-          </p>
-        </article>
+      <div class="trainer-grid">
+        <section class="mock-stage" id="mockStage" aria-label="Fake page to inspect"></section>
 
-        <article class="glass-panel guide-card">
-          <div class="guide-num">03</div>
-          <h3>Beware Forwarded Panic Messages</h3>
-          <p>
-            Scammers pressure victims with "power cut tonight", "KYC blocked", or "parcel fee due" and hide behind shortened links like <code>bit.ly</code> inside WhatsApp/SMS paragraphs.
-          </p>
-        </article>
+        <aside class="card trainer-panel">
+          <div class="card-head">
+            <span class="card-kicker">CLUE FINDER</span>
+            <label class="lang-label">Language
+              <select id="langSelect" class="lang-select">
+                <option value="en">English</option>
+                <option value="hi">हिंदी</option>
+              </select>
+            </label>
+          </div>
 
-        <article class="glass-panel guide-card">
-          <div class="guide-num">04</div>
-          <h3>Screenshot Scams Bypass Text Filters</h3>
-          <p>
-            Fraudsters send fake bank notices as PNG/JPG screenshots so SMS spam filters cannot read the text. Always inspect or OCR-scan unknown notice images before typing their URL.
-          </p>
-        </article>
+          <div class="progress-box">
+            <div class="progress-top">
+              <span id="cluesLabel">Clues spotted</span>
+              <strong id="cluesCount">0 / 5</strong>
+            </div>
+            <div class="progress-bar"><span id="cluesFill" style="width: 0%"></span></div>
+          </div>
 
-        <article class="glass-panel guide-card">
-          <div class="guide-num">05</div>
-          <h3>QR Code "Quishing" Stickers</h3>
-          <p>
-            Attackers paste malicious QR stickers over real parking meters, EV chargers, or payment stands. Preview the decoded URL first—never blindly tap the camera popup.
-          </p>
-        </article>
+          <div class="flag-box" id="flagBox">
+            <span class="flag-badge" id="flagBadge">READY</span>
+            <h3 id="flagTitle">Click any numbered pin</h3>
+            <p id="flagDesc">Each pin shows one trick that scammers use on fake pages.</p>
+            <p class="flag-tip" id="flagTip"></p>
+          </div>
 
-        <article class="glass-panel guide-card">
-          <div class="guide-num">06</div>
-          <h3>What To Do If You Suspect a Fake</h3>
-          <p>
-            Close the tab immediately. Open a fresh tab and type the official domain or use a saved bookmark. If you entered credentials, change your password and enable 2FA right away.
-          </p>
-        </article>
+          <div class="trainer-actions">
+            <button type="button" class="btn-primary small" id="revealAllBtn">Reveal all</button>
+            <button type="button" class="btn-ghost small" id="resetTrainerBtn">Reset</button>
+          </div>
+        </aside>
       </div>
     </section>
   </main>
 
-  <footer class="hud-footer">
-    <span>AEGIS // SENTINEL — Multimodal URL, SMS, OCR &amp; QR Awareness Engine</span>
-    <span>All heuristic inspections, OCR, and QR decoding run locally in your browser.</span>
+  <footer class="footer">
+    <strong>AMBIE</strong> · Verify before you trust. Train before you click.
   </footer>
 
+  <script src="engine.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
