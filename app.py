@@ -1,4 +1,4 @@
-"""AEGIS // Sentinel backend.
+"""AMMBIE // TECHNOPHILE LEK.
 
 Serves the static frontend and exposes the phishing-analysis API.
 
@@ -32,7 +32,7 @@ def index():
 # =========================================================
 @app.get("/api/health")
 def health():
-    return jsonify({"status": "ok", "service": "aegis-sentinel"})
+    return jsonify({"status": "ok", "service": "ammbie-technophile lek"})
 
 
 @app.post("/api/scan")
