@@ -5,7 +5,7 @@ import os
 import sqlite3
 from datetime import datetime, timezone
 
-DB_PATH = os.environ.get("AEGIS_DB") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "aegis.db")
+DB_PATH = os.environ.get("AMMBIE_DB") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "ammbie.db")
 
 
 def _connect() -> sqlite3.Connection:
